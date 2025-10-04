@@ -1,0 +1,58 @@
+# === General ===
+.DS_Store
+node_modules/
+.env
+.env.local
+*.log
+*.tmp
+*.bak
+
+# === Docker & Compose ===
+/docker-compose.override.yml
+**/Dockerfile~
+**/docker-compose.yml~
+.docker/
+.dockerignore
+docker-data/
+tmp/
+volumes/
+logs/
+data/
+dist/
+
+# === Backend (Java / Spring Boot) ===
+target/
+out/
+*.iml
+*.class
+*.jar
+*.war
+*.ear
+.springBeans
+.mvn/
+.idea/
+
+# === Frontend (React / Vite) ===
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env.local
+
+# === Database ===
+database/data/
+database/backups/
+database/logs/
+
+# === n8n Automation ===
+n8n/data/
+n8n/.n8n/
+n8n/.env
+
+# === Monitoring / Grafana ===
+monitoring/grafana/data/
+monitoring/logs/
+
+# === OS Files ===
+Thumbs.db
+ehthumbs.db
+Icon?
