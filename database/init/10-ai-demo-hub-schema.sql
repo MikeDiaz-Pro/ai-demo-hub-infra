@@ -232,6 +232,7 @@ CREATE TABLE IF NOT EXISTS public.mon_metric_snapshot (
 
 CREATE INDEX idx_mon_metric_date ON public.mon_metric_snapshot (date_key);
 
+
 -- ============================================================
 -- Final note
 -- The schema above provides the full base for AI Demo Hub:

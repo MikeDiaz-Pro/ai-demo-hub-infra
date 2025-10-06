@@ -7,9 +7,6 @@
 -- 1. Encoding y locale
 -- Forzamos UTF-8 en todo el clúster para soporte total de caracteres.
 ALTER DATABASE postgres SET client_encoding = 'UTF8';
-ALTER DATABASE postgres SET server_encoding = 'UTF8';
-ALTER DATABASE postgres SET lc_collate = 'en_US.UTF-8';
-ALTER DATABASE postgres SET lc_ctype   = 'en_US.UTF-8';
 ALTER DATABASE postgres SET default_text_search_config = 'pg_catalog.english';
 
 -- 2. Configuración de zona horaria
