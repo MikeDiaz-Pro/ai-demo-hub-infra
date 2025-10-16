@@ -241,6 +241,5 @@ CREATE INDEX idx_mon_metric_date ON public.mon_metric_snapshot (date_key);
 -- - llm_*: large language model sessions, templates, and messages
 -- - wf_*: automation (n8n) workflows and executions
 -- - mon_*: monitoring and metrics for Prometheus/Grafana dashboards
--- ============================================================
-
+-- ============================================================,
 END;

@@ -1,5 +1,5 @@
 // ============================================================================
-// 🧩 AI Demo Hub - MongoDB Data Structures
+// AI Demo Hub - MongoDB Data Structures
 // File: 10-structure.js
 // Description:
 //   Defines JSON schema validation for key collections used in AI Demo Hub.
@@ -10,7 +10,7 @@
 const dbName = process.env.MONGO_DB || "ai_demo_mongo";
 const db = db.getSiblingDB(dbName);
 
-print(`🏗️ Initializing data structures for ${dbName}...`);
+print(`Initializing data structures for ${dbName}...`);
 
 // ---------------------------------------------------------------------------
 // 1️⃣ Collection: chat_threads
@@ -56,7 +56,7 @@ db.runCommand({
   validationAction: "warn" // warn in dev, can be 'error' in production
 });
 
-print("✅ Schema applied: chat_threads");
+print("Schema applied: chat_threads");
 
 // ---------------------------------------------------------------------------
 // 2️⃣ Collection: embeddings
@@ -118,7 +118,7 @@ db.runCommand({
   validationAction: "warn"
 });
 
-print("✅ Schema applied: automation_logs");
+print("Schema applied: automation_logs");
 
 // ---------------------------------------------------------------------------
 // 4️⃣ Collection: ai_events
