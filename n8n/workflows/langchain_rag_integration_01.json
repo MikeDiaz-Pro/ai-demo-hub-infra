@@ -1,0 +1,80 @@
+{
+  "name": "LangChain RAG Integration",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rag",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "Webhook_Trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "url": "http://langchain:8000/v1/chat/rag",
+        "method": "POST",
+        "sendBody": true,
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "{\n  \"message\": \"{{$json[\"body\"][\"message\"] || \"¿Qué es LangChain y cómo se usa?\"}}\"\n}"
+      },
+      "id": "HTTP_Request",
+      "name": "Call LangChain RAG API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "responseMode": "onReceived",
+        "responseData": "={{$json[\"body\"]}}",
+        "options": {}
+      },
+      "id": "Respond_to_Webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Call LangChain RAG API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call LangChain RAG API": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false
+  },
+  "active": false,
+  "versionId": "1",
+  "meta": {
+    "instanceId": "demo-n8n-rag"
+  },
+  "id": "LangChainRAGWorkflow"
+}

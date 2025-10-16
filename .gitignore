@@ -43,6 +43,9 @@ database/data/
 database/backups/
 database/logs/
 
+# === mongodb ===
+mongodb/data
+
 # === n8n Automation ===
 n8n/data/
 n8n/.n8n/
